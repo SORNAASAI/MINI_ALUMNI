@@ -1,0 +1,320 @@
+/*.career-container {
+  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--primary-text);
+}
+
+.career-container h2 {
+  margin-bottom: 20px;
+}
+
+.career-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.career-form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--primary-text);
+}
+
+.career-form button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  cursor: pointer;
+}
+
+.career-form button:hover {
+  opacity: 0.85;
+}
+
+
+
+.timeline {
+  position: relative;
+  margin-left: 20px;
+  border-left: 3px solid var(--border-color);
+  padding-left: 20px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -11px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--button-bg);
+  border-radius: 50%;
+}
+
+.timeline-content {
+  background-color: var(--card-bg);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+}
+
+.timeline-content h3 {
+  margin: 0;
+  color: var(--secondary-text);
+}
+
+.timeline-content p {
+  margin: 5px 0;
+}
+
+.timeline-content span {
+  font-size: 13px;
+  color: var(--secondary-text);
+}
+
+.delete-btn {
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: crimson;
+  color: white;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  opacity: 0.8;
+}
+
+
+
+@media (max-width: 768px) {
+  .career-form {
+    flex-direction: column;
+  }
+
+  .timeline {
+    margin-left: 10px;
+    padding-left: 15px;
+  }
+}
+  */
+  /* ---------- PAGE CONTAINER ---------- */
+.career-container {
+  padding: 24px;
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- TITLE ---------- */
+.career-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+/* ---------- PROFILE CARD ---------- */
+.profile-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.profile-card h2 {
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.profile-card p {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 2px 0;
+}
+
+/* ---------- ADD BUTTON ---------- */
+.add-btn {
+  background: #1B3C53;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 18px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.add-btn:hover {
+  background:#1B3C53;
+  transform: translateY(-1px);
+}
+
+/* ---------- FORM ---------- */
+.career-form {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-form input,
+.career-form textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+}
+
+.career-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+.save-btn {
+  background: #1B3C53;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #1B3C53;
+}
+
+/* ---------- TIMELINE WRAPPER ---------- */
+.timeline {
+  position: relative;
+  margin-left: 10px;
+  padding-left: 30px;
+  border-left: 3px solid #e5e7eb;
+}
+
+/* ---------- EACH ITEM ---------- */
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* DOT */
+.timeline-dot {
+  position: absolute;
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  background: #1B3C53;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* CONTENT CARD */
+.timeline-content {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* TEXT STYLES */
+.timeline-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.timeline-content .org {
+  font-size: 14px;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.timeline-content .date {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0;
+}
+
+.timeline-content .desc {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.timeline-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.timeline-actions button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.timeline-actions button:first-child {
+  background: #1B3C53;
+  color: white;
+}
+
+.timeline-actions button:first-child:hover {
+  background: #1B3C53
+}
+
+.timeline-actions button:last-child {
+  background: #ef4444;
+  color: white;
+}
+
+.timeline-actions button:last-child:hover {
+  background: #dc2626;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .timeline-dot {
+    left: -9px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .career-title {
+    font-size: 24px;
+  }
+}

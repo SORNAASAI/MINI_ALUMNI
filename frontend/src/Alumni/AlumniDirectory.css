@@ -1,0 +1,119 @@
+.directory-container {
+  padding: 20px;
+}
+
+.directory-container h2 {
+  margin-bottom: 20px;
+}
+
+/* Filters */
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.filters input,
+.filters select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+/* Alumni Grid */
+
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.alumni-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.alumni-card:hover {
+  transform: translateY(-5px);
+}
+
+.alumni-avatar {
+  width: 60px !important;
+  height: 60px !important;
+  margin: 0 auto 10px auto;
+}
+
+.company {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 10px;
+}
+
+.card-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.view-btn {
+  flex: 1;
+  padding: 6px;
+  border-radius: 20px;
+  border: 1px solid #0a66c2;
+  background: white;
+  color: #0a66c2;
+  cursor: pointer;
+}
+
+.connect-btn {
+  flex: 1;
+  padding: 6px;
+  border-radius: 20px;
+  border: none;
+  background: #0a66c2;
+  color: white;
+  cursor: pointer;
+}
+
+.connect-btn:hover {
+  background: #084c9e;
+}
+.connect-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #0a66c2;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.connect-btn:hover {
+  background: #004182;
+}
+
+.pending-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #0a66c2;
+  background: #eef3f8;
+  color: #0a66c2;
+  cursor: pointer;
+}
+
+.connected-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #0a66c2;
+  background: white;
+  color: #0a66c2;
+  font-weight: 500;
+  cursor: default;
+}

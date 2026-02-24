@@ -1,0 +1,72 @@
+.connection-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Default Connect */
+
+.connect-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #0a66c2;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.connect-btn:hover {
+  background: #004182;
+}
+
+/* Pending */
+
+.pending-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid #0a66c2;
+  background: #eef3f8;
+  color: #0a66c2;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Accept / Ignore */
+
+.request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.accept-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #0a66c2;
+  color: white;
+  cursor: pointer;
+}
+
+.ignore-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid gray;
+  background: white;
+  color: gray;
+  cursor: pointer;
+}
+
+/* Connected */
+
+.connected-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid #0a66c2;
+  background: white;
+  color: #0a66c2;
+  font-weight: 500;
+  cursor: default;
+}

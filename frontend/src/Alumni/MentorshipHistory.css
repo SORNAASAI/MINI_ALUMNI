@@ -1,0 +1,40 @@
+.history-container {
+  padding: 30px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.history-container h1 {
+  margin-bottom: 20px;
+}
+
+/* Status box */
+.mentor-status {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.unlocked {
+  color: green;
+}
+
+.locked {
+  color: #d97706;
+}
+
+/* No data */
+.no-data {
+  color: #666;
+}
+
+/* Cards */
+.history-list {
+  display: grid;
+  gap: 15px;
+}
+
+.history-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}

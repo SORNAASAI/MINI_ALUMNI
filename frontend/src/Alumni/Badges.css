@@ -1,0 +1,214 @@
+
+/*.badges-container {
+  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--primary-text);
+}
+
+.badges-container h2 {
+  margin-bottom: 25px;
+}
+
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+
+
+.badge-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 6px solid var(--border-color);
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.badge-card:hover {
+  transform: translateY(-4px);
+}
+
+
+.badge-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+
+.badge-card h3 {
+  margin: 10px 0;
+  color: var(--secondary-text);
+}
+
+
+.badge-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+
+.progress-text {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--button-bg);
+  transition: width 0.5s ease;
+}
+
+.badge-earned {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #16a34a;
+  color: white;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.badge-card.earned {
+  border-left: 6px solid #16a34a;
+}
+
+
+
+@media (max-width: 1024px) {
+  .badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .badges-grid {
+    grid-template-columns: 1fr;
+  }
+}*/
+/* ----------- Badges Page Container ----------- */
+.badges-page {
+  padding: 40px;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #eef2ff, #f8fafc);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Header */
+.badges-top h1 {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.badges-top p {
+  color: #6b7280;
+  margin-top: 6px;
+  margin-bottom: 30px;
+}
+
+/* Progress Card */
+.progress-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  padding: 25px 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 35px;
+}
+
+.points {
+  font-size: 42px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+/* Progress bar */
+.progress-section {
+  width: 50%;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* Badge Grid */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* Badge Card */
+.badge-box {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  position: relative;
+}
+
+.badge-box:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 35px rgba(99, 102, 241, 0.25);
+}
+
+/* Icon */
+.badge-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+/* Status */
+.badge-status {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Locked style */
+.hide {
+  opacity: 0.45;
+  filter: grayscale(60%);
+  cursor: not-allowed;
+}
+
+/* Unlocked glow */
+.show:hover {
+  border: 1px solid #6366f1;
+}

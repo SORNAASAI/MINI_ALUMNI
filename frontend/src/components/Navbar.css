@@ -1,0 +1,32 @@
+.navbar {
+  height: 60px;
+  margin: 0;
+  padding: 0 20px;
+ width:100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+
+.notification-wrapper {
+  cursor: pointer;
+}
+
+.nav-icon {
+  font-size: 26px !important;
+  color: white; 
+}
+
+.nav-icon:hover {
+  opacity: 0.8;
+}
+

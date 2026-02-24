@@ -1,0 +1,531 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import logo from "../assets/gradlink-dark.png";
+import { FiBell } from "react-icons/fi"; // ⭐ ADD THIS LINE
+
+const FacultyDashboard = () => {
+  const navigate = useNavigate();
+  const [showLogout, setShowLogout] = useState(false);
+
+  // ⭐ NEW STATES (Inbox + Notifications)
+  const [unreadMessages] = useState(3); // change dynamically later
+  const [notifications] = useState(5);  // change dynamically later
+
+  // 🎨 THEME COLORS
+  const colors = {
+    primary: "#041822",
+    secondary: "#1D546D",
+    accent: "#5F9598",
+    background: "#F3F4F4",
+    card: "#FFFFFF",
+    border: "#E5E7EB",
+    textLight: "#6B7280",
+  };
+
+const container = {
+  maxWidth: "1250px",   // ⭐ SAME as ManageEvents
+  margin: "0 auto",
+  padding: "0 24px",    // ⭐ SAME spacing
+};
+  const cardStyle = {
+    background: colors.card,
+    borderRadius: "12px",
+    padding: "20px",
+    boxShadow: "0 8px 22px rgba(6,30,41,0.08)",
+    border: `1px solid ${colors.border}`,
+  };
+
+  const statCard = {
+    ...cardStyle,
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+  };
+
+  const actionCard = {
+    ...cardStyle,
+    cursor: "pointer",
+    transition: "all 0.25s ease",
+  };
+
+  const handleLogout = () => {
+    navigate("/login");
+  };
+
+  return (
+    <div
+      style={{
+        fontFamily: "Segoe UI, sans-serif",
+        background: colors.background,
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+      }}
+    >
+      {/* ================= LOGOUT MODAL ================= */}
+      <AnimatePresence>
+        {showLogout && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(6,30,41,0.45)",
+              backdropFilter: "blur(6px)",
+              zIndex: 50,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              style={{
+                background: colors.card,
+                padding: "28px 30px",
+                borderRadius: "12px",
+                width: "340px",
+                textAlign: "center",
+                boxShadow: "0 14px 35px rgba(6,30,41,0.15)",
+                border: `1px solid ${colors.border}`,
+              }}
+            >
+              <div
+                style={{
+                  width: "50px",
+                  height: "50px",
+                  borderRadius: "12px",
+                  background: colors.background,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  margin: "0 auto 16px",
+                  fontSize: "20px",
+                  color: colors.primary,
+                  fontWeight: "600",
+                }}
+              >
+                ⎋
+              </div>
+
+              <h3
+                style={{
+                  color: colors.primary,
+                  marginBottom: "6px",
+                  fontSize: "18px",
+                  fontWeight: "600",
+                }}
+              >
+                Confirm Logout
+              </h3>
+
+              <p
+                style={{
+                  fontSize: "13.5px",
+                  color: colors.textLight,
+                  marginBottom: "24px",
+                  lineHeight: "1.6",
+                }}
+              >
+                You are about to logout from the Faculty Dashboard.
+                Please confirm to continue.
+              </p>
+
+              <div style={{ display: "flex", gap: "10px" }}>
+                <button
+                  onClick={() => setShowLogout(false)}
+                  style={{
+                    flex: 1,
+                    padding: "10px",
+                    borderRadius: "8px",
+                    border: `1px solid ${colors.border}`,
+                    background: "#ffffff",
+                    color: colors.primary,
+                    fontWeight: "500",
+                    cursor: "pointer",
+                  }}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  onClick={handleLogout}
+                  style={{
+                    flex: 1,
+                    padding: "10px",
+                    borderRadius: "8px",
+                    border: "none",
+                    backgroundColor: colors.secondary,
+                    color: "white",
+                    fontWeight: "600",
+                    cursor: "pointer",
+                  }}
+                >
+                  Logout
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ================= HEADER (SVG ICONS ONLY UPDATED) ================= */}
+    <header
+  style={{
+    background: colors.primary,
+    borderBottom: `1px solid ${colors.border}`,
+  }}
+>
+  <div
+    style={{
+      ...container,
+      height: "64px",              // exact same as ManageEvents
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+    }}
+  >
+    {/* LOGO */}
+    <div
+      onClick={() => navigate("/faculty-dashboard")}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        cursor: "pointer",
+        gap: "8px",
+      }}
+    >
+      <img
+        src={logo}
+        alt="GradLink"
+        style={{
+          height: "48px",   // ⭐ slightly smaller = better alignment
+          width: "auto",
+          objectFit: "contain",
+          display: "block",
+        }}
+      />
+    </div>
+
+    {/* MENU + ICONS */}
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "26px",   // ⭐ same spacing as ManageEvents nav
+        fontSize: "14px",
+        fontWeight: "500",
+        color: "#E2E8F0",
+      }}
+    >
+      <span
+        style={{ cursor: "pointer" }}
+        onClick={() => navigate("/manage-students")}
+      >
+        Students
+      </span>
+
+      <span
+        style={{ cursor: "pointer" }}
+        onClick={() => navigate("/alumni-interaction")}
+      >
+        Alumni
+      </span>
+
+      {/* Inbox Icon */}
+      <div
+        onClick={() => navigate("/inbox")}
+        style={{
+          position: "relative",
+          cursor: "pointer",
+          padding: "6px",
+          borderRadius: "8px",
+        }}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#E2E8F0"
+          strokeWidth="2"
+        >
+          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+        </svg>
+
+        {unreadMessages > 0 && (
+          <span
+            style={{
+              position: "absolute",
+              top: "-6px",
+              right: "-6px",
+              background: "#EF4444",
+              color: "#fff",
+              fontSize: "10px",
+              fontWeight: "700",
+              borderRadius: "50%",
+              width: "18px",
+              height: "18px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {unreadMessages}
+          </span>
+        )}
+      </div>
+
+      {/* Bell */}
+      <div
+        onClick={() => navigate("/notifications")}
+        style={{
+          position: "relative",
+          cursor: "pointer",
+          padding: "6px",
+          borderRadius: "8px",
+        }}
+      >
+        <FiBell size={22} color="#E2E8F0" />
+
+        {notifications > 0 && (
+          <span
+            style={{
+              position: "absolute",
+              top: "-6px",
+              right: "-6px",
+              background: "#EF4444",
+              color: "#fff",
+              fontSize: "10px",
+              fontWeight: "700",
+              borderRadius: "50%",
+              width: "20px",
+              height: "20px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "0 0 0 2px #041822",
+            }}
+          >
+            {notifications > 4 ? "4+" : notifications}
+          </span>
+        )}
+      </div>
+
+      <span
+        onClick={() => setShowLogout(true)}
+        style={{
+          cursor: "pointer",
+          color: colors.accent,
+          fontWeight: 600,
+        }}
+      >
+        Logout
+      </span>
+    </div>
+  </div>
+</header>
+      {/* ================= MAIN (UNCHANGED) ================= */}
+      <main style={{ ...container, padding: "30px 0", flex: 1 }}>
+        <div style={{ marginBottom: "25px" }}>
+          <h2
+  style={{
+    color: colors.primary,
+    marginBottom: "6px",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  }}
+>
+  {/* Faculty SVG Icon */}
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={colors.secondary}
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 2L2 7l10 5 10-5-10-5z" /> 
+    <path d="M6 12v5a6 3 0 0 0 12 0v-5" />
+    <path d="M12 17v5" />
+  </svg>
+
+  Welcome, Faculty
+</h2>
+          <p style={{ color: colors.textLight, fontSize: "14px" }}>
+            Manage students, alumni engagement, mentorship, and academic insights.
+          </p>
+        </div>
+
+        {/* STATS */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "20px",
+            marginBottom: "30px",
+          }}
+        >
+          {[
+            { value: "240", label: "Total Students" },
+            { value: "120", label: "Active Alumni" },
+            { value: "18", label: "Mentorship Requests" },
+            { value: "6", label: "Upcoming Events" },
+          ].map((item, i) => (
+            <div key={i} style={statCard}>
+              <h3 style={{ color: colors.secondary, margin: 0 }}>
+                {item.value}
+              </h3>
+              <span style={{ color: colors.textLight, fontSize: "13px" }}>
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* ACTION PANELS */}
+{/* ACTION PANELS */}
+<h3 style={{ color: colors.primary, marginBottom: "15px" }}>
+  Faculty Controls
+</h3>
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(3, 1fr)",
+    gap: "22px",
+  }}
+>
+  {[
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <path d="M22 10v6M2 10v6" />
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M6 12v5a6 3 0 0 0 12 0v-5" />
+          </svg>
+          Manage Students
+        </>
+      ),
+      desc: "View student profiles, academic progress, and batch details.",
+      path: "/manage-students",
+    },
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <path d="M16 11c1.657 0 3-1.79 3-4s-1.343-4-3-4-3 1.79-3 4 1.343 4 3 4z" />
+            <path d="M8 11c1.657 0 3-1.79 3-4S9.657 3 8 3 5 4.79 5 7s1.343 4 3 4z" />
+            <path d="M2 21v-2a4 4 0 0 1 4-4h4" />
+            <path d="M22 21v-2a4 4 0 0 0-4-4h-4" />
+          </svg>
+          Alumni Interaction
+        </>
+      ),
+      desc: "Connect with alumni for mentorship and collaboration programs.",
+      path: "/alumni-interaction",
+    },
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          Manage Events
+        </>
+      ),
+      desc: "Organize alumni meets, webinars, and academic events.",
+      path: "/manage-events",
+    },
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a7.97 7.97 0 0 0 .6-3 7.97 7.97 0 0 0-.6-3l2.1-1.6-2-3.4-2.5 1a8.1 8.1 0 0 0-5-2l-.5-2h-4l-.5 2a8.1 8.1 0 0 0-5 2l-2.5-1-2 3.4L4.6 9a7.97 7.97 0 0 0-.6 3c0 1.04.2 2.04.6 3l-2.1 1.6 2 3.4 2.5-1a8.1 8.1 0 0 0 5 2l.5 2h4l.5-2a8.1 8.1 0 0 0 5-2l2.5 1 2-3.4-2.1-1.6z" />
+          </svg>
+          Mentorship Panel
+        </>
+      ),
+      desc: "Approve and assign mentorship between alumni and students.",
+      path: "/mentorship",
+    },
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          Reports & Analytics
+        </>
+      ),
+      desc: "View engagement analytics and alumni career insights.",
+      path: "/reports",
+    },
+    {
+      title: (
+        <>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D546D" strokeWidth="2" style={{ marginRight: "8px", verticalAlign: "middle" }}>
+            <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Faculty Profile
+        </>
+      ),
+      desc: "Update your faculty details and department information.",
+      path: "/faculty-profile",
+    },
+  ].map((card, index) => (
+    <div
+      key={index}
+      style={actionCard}
+      onClick={() => navigate(card.path)}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-6px)";
+        e.currentTarget.style.border = `1px solid ${colors.accent}`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.border = `1px solid ${colors.border}`;
+      }}
+    >
+      <h4
+        style={{
+          color: colors.secondary,
+          marginBottom: "6px",
+          display: "flex",
+          alignItems: "center",
+          fontSize: "16px",
+          fontWeight: "600",
+        }}
+      >
+        {card.title}
+      </h4>
+      <p style={{ fontSize: "13px", color: colors.textLight }}>
+        {card.desc}
+      </p>
+    </div>
+  ))}
+</div>      </main>
+    </div>
+  );
+};
+
+export default FacultyDashboard;
