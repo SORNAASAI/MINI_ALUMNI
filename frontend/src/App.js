@@ -79,7 +79,14 @@ import FacultyProfile from "./Faculty/FacultyProfile";
 import Inbox from "./Faculty/Inbox";
 import Notifications from "./Faculty/Notifications";
 import StudentView from "./Faculty/StudentView";
-
+import StudentDashboard from "./Student/StudentDashboard";
+import StudentProfile from "./Student/StudentProfile";
+import AlumniList from "./Student/AlumniList";
+import AlumniProfileStudent from "./Student/AlumniProfileStudent"
+import StudentMentorship from "./Student/StudentMentorship";
+import StudentWorkshops from "./Student/StudentWorkshops";
+import StudentInternships from "./Student/StudentInternships";
+import MyMentorship from "./Student/MyMentorship";
 function App() {
   const [posts, setPosts] = useState([]);
   const [mentorSessions, setMentorSessions] = useState(2);
@@ -184,6 +191,14 @@ function App() {
 
         {/* 🔹 Optional: Redirect unknown routes */}
         <Route path="*" element={<Navigate to="/" />} />
+        <Route path="/student-dashboard" element={<StudentDashboard/>} />
+        <Route path="/student-profile" element={<StudentProfile/>} />
+<Route path="/alumni-list" element={<AlumniList />} />
+<Route path="/request-mentorship" element={<StudentMentorship />} />
+<Route path="/student-workshops" element={<StudentWorkshops />} />
+<Route path="/student-internships" element={<StudentInternships />} />
+<Route path="/my-mentorship" element={<MyMentorship />} />
+<Route path="/alumni-profile/:id" element={<AlumniProfileStudent />} />
       </Routes>
     </BrowserRouter>
   );
