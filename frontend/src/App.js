@@ -87,6 +87,7 @@ import StudentMentorship from "./Student/StudentMentorship";
 import StudentWorkshops from "./Student/StudentWorkshops";
 import StudentInternships from "./Student/StudentInternships";
 import MyMentorship from "./Student/MyMentorship";
+import StudentNotifications from "./Student/StudentNotifications";
 function App() {
   const [posts, setPosts] = useState([]);
   const [mentorSessions, setMentorSessions] = useState(2);
@@ -199,6 +200,7 @@ function App() {
 <Route path="/student-internships" element={<StudentInternships />} />
 <Route path="/my-mentorship" element={<MyMentorship />} />
 <Route path="/alumni-profile/:id" element={<AlumniProfileStudent />} />
+<Route path="/student-notifications" element={<StudentNotifications />} />
       </Routes>
     </BrowserRouter>
   );

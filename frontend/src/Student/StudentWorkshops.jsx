@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import logo from "../assets/gradlink-dark.png";
+import StudentHeader from "./StudentHeader";
+import StudentSidebar from "./StudentSidebar";
 
 const StudentWorkshops = () => {
-  const navigate = useNavigate();
-
   const colors = {
     primary: "#041822",
     secondary: "#1D546D",
@@ -26,26 +24,50 @@ const StudentWorkshops = () => {
     {
       id: 1,
       title: "Resume Building Masterclass",
-      conductedBy: "Arun Kumar (TCS)",
+      conductedBy: "Arun Kumar",
+      company: "TCS",
       date: "March 25, 2026",
+      time: "10:00 AM - 12:00 PM",
       mode: "Online",
+      seats: 50,
+      registered: 32,
+      topics: ["Resume Structure", "ATS Optimization", "Cover Letters"],
       status: "UPCOMING",
-      registered: false,
+      isRegistered: false,
     },
     {
       id: 2,
       title: "Crack Technical Interviews",
-      conductedBy: "Meena S (Infosys)",
-      date: "March 10, 2026",
+      conductedBy: "Meena S",
+      company: "Infosys",
+      date: "March 30, 2026",
+      time: "2:00 PM - 5:00 PM",
       mode: "Offline",
-      status: "PAST",
-      registered: true,
+      seats: 30,
+      registered: 28,
+      topics: ["DSA Problems", "System Design", "Mock Interviews"],
+      status: "UPCOMING",
+      isRegistered: false,
+    },
+    {
+      id: 3,
+      title: "Full Stack Development Bootcamp",
+      conductedBy: "Karthik R",
+      company: "Zoho",
+      date: "April 5, 2026",
+      time: "9:00 AM - 4:00 PM",
+      mode: "Hybrid",
+      seats: 40,
+      registered: 15,
+      topics: ["React", "Node.js", "MongoDB", "Deployment"],
+      status: "UPCOMING",
+      isRegistered: true,
     },
   ]);
 
   const handleRegister = (id) => {
     const updated = workshops.map((ws) =>
-      ws.id === id ? { ...ws, registered: true } : ws
+      ws.id === id ? { ...ws, isRegistered: true, registered: ws.registered + 1 } : ws
     );
     setWorkshops(updated);
     alert("Workshop Registered Successfully!");
@@ -57,50 +79,81 @@ const StudentWorkshops = () => {
         fontFamily: "Segoe UI, sans-serif",
         background: colors.background,
         minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      {/* ================= HEADER ================= */}
-      <header style={{ background: colors.primary }}>
-        <div
-          style={{
-            ...container,
-            height: "64px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
+      <StudentHeader notificationCount={4} />
+
+      <div style={{ display: "flex", flex: 1 }}>
+        <StudentSidebar />
+
+        {/* ================= MAIN ================= */}
+        <main style={{ flex: 1, padding: "40px" }}>
+          {/* HERO SECTION */}
           <div
-            onClick={() => navigate("/student-dashboard")}
-            style={{ cursor: "pointer" }}
+            style={{
+              background: "#FFFFFF",
+              borderRadius: "16px",
+              border: `1px solid ${colors.border}`,
+              padding: "28px",
+              marginBottom: "26px",
+              boxShadow: "0 6px 18px rgba(0,0,0,0.04)",
+            }}
           >
-            <img src={logo} alt="GradLink" style={{ height: "48px" }} />
+            <h1 style={{ margin: 0, fontSize: "28px", color: colors.primary }}>
+              Student Workshops
+            </h1>
+            <p
+              style={{
+                color: colors.textLight,
+                marginTop: "10px",
+                fontSize: "15px",
+                lineHeight: "1.6",
+              }}
+            >
+              Enhance your skills through workshops conducted by industry professionals and alumni.
+            </p>
           </div>
 
-          <span
-            style={{ cursor: "pointer", color: "#E2E8F0" }}
-            onClick={() => navigate("/student-dashboard")}
+          {/* STATS */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "18px",
+              marginBottom: "32px",
+            }}
           >
-            Back to Dashboard
-          </span>
-        </div>
-      </header>
+            {[
+              { value: workshops.length, label: "Total Workshops", color: "#3B82F6" },
+              { value: workshops.filter(w => w.isRegistered).length, label: "Registered", color: "#10B981" },
+              { value: workshops.filter(w => !w.isRegistered).length, label: "Available", color: "#F59E0B" },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                style={{
+                  background: colors.card,
+                  padding: "20px",
+                  borderRadius: "12px",
+                  border: `1px solid ${colors.border}`,
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
+                }}
+              >
+                <h3 style={{ color: stat.color, fontSize: "32px", margin: 0 }}>{stat.value}</h3>
+                <span style={{ color: colors.textLight, fontSize: "14px" }}>{stat.label}</span>
+              </div>
+            ))}
+          </div>
 
-      {/* ================= MAIN ================= */}
-      <main style={{ ...container, padding: "40px 0" }}>
-        <h2 style={{ color: colors.primary, marginBottom: "25px" }}>
-          Student Workshops
-        </h2>
-
-        {/* ================= UPCOMING WORKSHOPS ================= */}
-        <h3 style={{ color: colors.secondary, marginBottom: "15px" }}>
-          Upcoming Workshops
-        </h3>
+          <h2 style={{ color: colors.primary, marginBottom: "16px", fontSize: "20px" }}>
+            Upcoming Workshops
+          </h2>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(350px, 1fr))",
             gap: "20px",
             marginBottom: "40px",
           }}
@@ -112,88 +165,194 @@ const StudentWorkshops = () => {
                 key={ws.id}
                 style={{
                   background: colors.card,
-                  padding: "20px",
-                  borderRadius: "12px",
+                  padding: "24px",
+                  borderRadius: "14px",
                   border: `1px solid ${colors.border}`,
-                  boxShadow: "0 5px 18px rgba(6,30,41,0.05)",
+                  boxShadow: "0 6px 20px rgba(6,30,41,0.06)",
+                  transition: "all 0.2s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-4px)";
+                  e.currentTarget.style.boxShadow = "0 10px 28px rgba(6,30,41,0.1)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 6px 20px rgba(6,30,41,0.06)";
                 }}
               >
-                <h4 style={{ marginBottom: "8px" }}>{ws.title}</h4>
-
-                <p style={{ fontSize: "14px", color: colors.textLight }}>
-                  Conducted by: {ws.conductedBy}
-                </p>
-
-                <p style={{ fontSize: "14px" }}>
-                  📅 {ws.date} | {ws.mode}
-                </p>
-
-                {ws.registered ? (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "12px" }}>
+                  <h3 style={{ margin: 0, color: colors.primary, fontSize: "18px", flex: 1 }}>{ws.title}</h3>
                   <span
                     style={{
-                      display: "inline-block",
-                      marginTop: "10px",
-                      padding: "6px 12px",
-                      backgroundColor: "#10B981",
-                      color: "#fff",
-                      borderRadius: "20px",
-                      fontSize: "12px",
+                      padding: "4px 10px",
+                      background: ws.mode === "Online" ? "#DBEAFE" : ws.mode === "Hybrid" ? "#FEF3C7" : "#DCFCE7",
+                      color: ws.mode === "Online" ? "#1E40AF" : ws.mode === "Hybrid" ? "#92400E" : "#166534",
+                      borderRadius: "6px",
+                      fontSize: "11px",
+                      fontWeight: "600",
                     }}
                   >
-                    Registered
+                    {ws.mode}
                   </span>
+                </div>
+
+                <p style={{ fontSize: "15px", color: colors.secondary, fontWeight: "600", margin: "8px 0" }}>
+                  {ws.conductedBy} • {ws.company}
+                </p>
+
+                <div style={{ marginBottom: "16px" }}>
+                  <p style={{ fontSize: "14px", color: colors.textLight, margin: "6px 0", display: "flex", alignItems: "center", gap: "8px" }}>
+                    📅 {ws.date}
+                  </p>
+                  <p style={{ fontSize: "14px", color: colors.textLight, margin: "6px 0", display: "flex", alignItems: "center", gap: "8px" }}>
+                    🕐 {ws.time}
+                  </p>
+                  <p style={{ fontSize: "14px", color: colors.textLight, margin: "6px 0", display: "flex", alignItems: "center", gap: "8px" }}>
+                    👥 {ws.registered}/{ws.seats} seats filled
+                  </p>
+                </div>
+
+                <div style={{ marginBottom: "16px" }}>
+                  <p style={{ fontSize: "13px", color: colors.textLight, marginBottom: "6px" }}>Topics Covered:</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                    {ws.topics.map((topic, idx) => (
+                      <span
+                        key={idx}
+                        style={{
+                          padding: "4px 10px",
+                          background: "#F3F4F6",
+                          borderRadius: "6px",
+                          fontSize: "12px",
+                          color: colors.primary,
+                        }}
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {ws.isRegistered ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "10px",
+                      backgroundColor: "#10B98120",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: "13px",
+                        fontWeight: "600",
+                        color: "#10B981",
+                      }}
+                    >
+                      ✓ Registered
+                    </span>
+                  </div>
+                ) : ws.registered >= ws.seats ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "10px",
+                      backgroundColor: "#EF444420",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: "13px",
+                        fontWeight: "600",
+                        color: "#EF4444",
+                      }}
+                    >
+                      Seats Full
+                    </span>
+                  </div>
                 ) : (
                   <button
                     onClick={() => handleRegister(ws.id)}
                     style={{
-                      marginTop: "10px",
-                      padding: "8px 14px",
+                      width: "100%",
+                      padding: "10px",
                       backgroundColor: colors.secondary,
                       color: "#fff",
                       border: "none",
                       borderRadius: "8px",
                       cursor: "pointer",
+                      fontWeight: "600",
+                      fontSize: "14px",
+                      transition: "all 0.2s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = colors.primary;
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = colors.secondary;
                     }}
                   >
-                    Register
+                    Register Now
                   </button>
                 )}
               </div>
             ))}
         </div>
 
-        {/* ================= REGISTERED WORKSHOPS ================= */}
-        <h3 style={{ color: colors.secondary, marginBottom: "15px" }}>
+        <h2 style={{ color: colors.primary, marginBottom: "16px", fontSize: "20px" }}>
           My Registered Workshops
-        </h3>
+        </h2>
 
         <div style={{ display: "grid", gap: "15px" }}>
           {workshops
-            .filter((ws) => ws.registered)
+            .filter((ws) => ws.isRegistered)
             .map((ws) => (
               <div
                 key={ws.id}
                 style={{
                   background: colors.card,
-                  padding: "15px",
-                  borderRadius: "10px",
+                  padding: "20px",
+                  borderRadius: "12px",
                   border: `1px solid ${colors.border}`,
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                 }}
               >
-                <strong>{ws.title}</strong>
-                <p style={{ fontSize: "14px", color: colors.textLight }}>
-                  {ws.date} | {ws.mode}
-                </p>
+                <div>
+                  <h4 style={{ margin: 0, color: colors.primary }}>{ws.title}</h4>
+                  <p style={{ fontSize: "14px", color: colors.textLight, margin: "4px 0" }}>
+                    {ws.date} • {ws.time} • {ws.mode}
+                  </p>
+                </div>
+                <span
+                  style={{
+                    padding: "6px 14px",
+                    backgroundColor: "#10B981",
+                    color: "#fff",
+                    borderRadius: "8px",
+                    fontSize: "12px",
+                    fontWeight: "600",
+                  }}
+                >
+                  Registered
+                </span>
               </div>
             ))}
 
-          {workshops.filter((ws) => ws.registered).length === 0 && (
-            <p style={{ color: colors.textLight }}>
+          {workshops.filter((ws) => ws.isRegistered).length === 0 && (
+            <p style={{ color: colors.textLight, textAlign: "center", padding: "40px" }}>
               You have not registered for any workshops yet.
             </p>
           )}
         </div>
       </main>
+      </div>
     </div>
   );
 };

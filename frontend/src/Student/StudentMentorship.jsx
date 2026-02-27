@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/gradlink-dark.png";
+import StudentHeader from "./StudentHeader";
+import StudentSidebar from "./StudentSidebar";
 
 const StudentMentorship = () => {
   const navigate = useNavigate();
@@ -99,36 +100,16 @@ const StudentMentorship = () => {
         fontFamily: "Segoe UI, sans-serif",
         background: colors.background,
         minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      {/* ================= HEADER ================= */}
-      <header style={{ background: colors.primary }}>
-        <div
-          style={{
-            ...container,
-            height: "64px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div
-            onClick={() => navigate("/student-dashboard")}
-            style={{ cursor: "pointer" }}
-          >
-            <img src={logo} alt="GradLink" style={{ height: "48px" }} />
-          </div>
+      <StudentHeader notificationCount={4} />
 
-          <span
-            style={{ cursor: "pointer", color: "#E2E8F0" }}
-            onClick={() => navigate("/student-dashboard")}
-          >
-            Back to Dashboard
-          </span>
-        </div>
-      </header>
+      <div style={{ display: "flex", flex: 1 }}>
+        <StudentSidebar />
 
-      <main style={{ ...container, padding: "40px 0" }}>
+        <main style={{ flex: 1, padding: "40px" }}>
         <h2 style={{ color: colors.primary, marginBottom: "20px" }}>
           Mentorship Portal
         </h2>
@@ -341,6 +322,7 @@ const StudentMentorship = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };

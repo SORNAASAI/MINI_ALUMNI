@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import StudentHeader from "./StudentHeader";
+import StudentSidebar from "./StudentSidebar";
 
 const StudentProfileDashboard = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -35,6 +37,12 @@ const StudentProfileDashboard = () => {
 
   return (
     <div style={styles.container}>
+      <StudentHeader notificationCount={4} />
+
+      <div style={{ display: "flex", flex: 1 }}>
+        <StudentSidebar />
+
+        <div style={styles.content}>
       {/* Header */}
       <div style={styles.header}>
         <h2>Student Profile Dashboard</h2>
@@ -140,6 +148,8 @@ const StudentProfileDashboard = () => {
           </button>
         </div>
       </div>
+      </div>
+      </div>
     </div>
   );
 };
@@ -150,10 +160,16 @@ export default StudentProfileDashboard;
 
 const styles = {
   container: {
-    padding: "40px",
     backgroundColor: "#F8FAFC",
     minHeight: "100vh",
     fontFamily: "Arial, sans-serif",
+    display: "flex",
+    flexDirection: "column",
+  },
+
+  content: {
+    padding: "40px",
+    flex: 1,
   },
 
   header: {

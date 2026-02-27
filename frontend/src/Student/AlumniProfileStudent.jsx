@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import logo from "../assets/gradlink-dark.png";
+import StudentHeader from "./StudentHeader";
 
 const AlumniProfile = () => {
   const { id } = useParams();
@@ -63,32 +63,7 @@ const AlumniProfile = () => {
         minHeight: "100vh",
       }}
     >
-      {/* HEADER */}
-      <header style={{ background: colors.primary }}>
-        <div
-          style={{
-            ...container,
-            height: "64px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <img
-            src={logo}
-            alt="GradLink"
-            style={{ height: "48px", cursor: "pointer" }}
-            onClick={() => navigate("/student-dashboard")}
-          />
-
-          <span
-            style={{ cursor: "pointer", color: "#E2E8F0" }}
-            onClick={() => navigate(-1)}
-          >
-            Back
-          </span>
-        </div>
-      </header>
+      <StudentHeader notificationCount={4} />
 
       {/* MAIN */}
       <main style={{ ...container, padding: "40px 0" }}>
